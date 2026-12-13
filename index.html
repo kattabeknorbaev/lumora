@@ -84,7 +84,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .row .rt span{display:block;font:400 13px/1.35 var(--font);color:var(--l2);margin-top:1px}
 .row .chev{color:var(--l3)}
 .row .chev svg.ic{width:16px;height:16px;stroke-width:2.4}
-.hscroll{display:flex;gap:14px;overflow-x:auto;padding:2px 20px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hscroll{display:flex;gap:14px;overflow-x:auto;padding:2px 20px 6px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
 .hscroll>*{scroll-snap-align:start;flex:none}
 /* tabbar */
@@ -136,6 +136,9 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .vimg{height:178px;background-size:310% auto;background-position:50% 52%;position:relative;background-color:#cfd8dc}
 .vimg .pill{position:absolute;left:12px;top:12px}
 .vimg .hb{position:absolute;right:10px;top:10px;width:36px;height:36px}
+.vimg .dpill{top:auto;bottom:12px}
+.aempty{margin:2px 20px 6px;padding:18px 18px 16px;border-radius:24px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:4px;box-shadow:0 10px 26px rgba(30,40,60,.08)}
+.aempty b{font:600 17px var(--font);letter-spacing:-.3px}
 .vbody{padding:13px 15px 15px}
 .vrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .vrow b{font:600 17px/1.25 var(--font);letter-spacing:-.3px}
@@ -480,11 +483,18 @@ const V={
  zum:{id:'zum',name:'Zumrad Sohil Resort',short:'Zumrad Sohil',area:'Charvak, north shore',near:'Charvak',trust:4.1,all:4.6,ver:3.2,nver:23,tour:null,upd:'3 months ago',updD:'Sep 2',videos:0,price:90,left:'Many rooms free',
   gap:'Ads say 4.6★. Guests with a proven stay say 3.2★. Guest videos from Dec 9 show the pool closed.'}
 };
+const AREAS={
+ Charvak:{hint:'a pool that’s really open…',near:{kol:0,tog:25}},
+ Chimgan:{hint:'a cabin with a real view…',near:{tog:0,kol:25}},
+ Amirsoy:{hint:'a ski weekend near the lifts…',near:{tog:15,kol:35}},
+ Beldersay:{hint:'a warm room by the cable car…',near:{tog:10,kol:30}},
+ Sukok:{hint:'a quiet guesthouse by the river…',near:{}}
+};
 const trustCls=t=>t>=8.5?'g':t>=6.5?'o':'r';
 const adImg=()=>`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EC6F0"/><stop offset=".55" stop-color="#BDE8F7"/><stop offset=".56" stop-color="#2BB3D6"/><stop offset="1" stop-color="#1489B5"/></linearGradient></defs><rect width="400" height="200" fill="url(#a)"/><circle cx="300" cy="50" r="22" fill="#FFF3B0"/><path d="M0 112c60-14 120-14 200 0s140 14 200 0v6H0z" fill="#E9D8A6"/><path d="M120 150c40-10 120-10 160 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><text x="200" y="182" font-family="Arial" font-size="15" fill="#fff" text-anchor="middle" opacity=".9">AD PHOTO · 2023</text></svg>')}`;
 const bgOf=v=>v.tour?img(v.tour,v.card):adImg();
 /* ---------- state ---------- */
-const S0=()=>({tab:'explore',stack:{explore:['home'],trips:['trips'],credits:['credits'],profile:['profile']},v:'kol',sort:'trust',d1:null,d2:null,booked:false,checkedIn:false,checked:false,reviewed:false,paid:false,trust:9.2,credits:0,seen3d:false,chat:0,stars:5,kept:{},owner:{fixed:false,photos:false}});
+const S0=()=>({area:'Charvak',tab:'explore',stack:{explore:['home'],trips:['trips'],credits:['credits'],profile:['profile']},v:'kol',sort:'trust',d1:null,d2:null,booked:false,checkedIn:false,checked:false,reviewed:false,paid:false,trust:9.2,credits:0,seen3d:false,chat:0,stars:5,kept:{},owner:{fixed:false,photos:false}});
 let S=S0();
 /* ---------- screens ---------- */
 const navbar=(title,sub='')=>`<div class="nav"><button class="gbtn" data-back aria-label="Back">${ic('back')}</button><h1>${title}${sub?`<small>${sub}</small>`:''}</h1><span></span></div>`;
@@ -492,11 +502,11 @@ const R={};
 R.home=()=>`
 <div class="htop"><div class="brand">${logo()}Damgo</div><button class="avatar press" data-tabgo="profile" aria-label="Profile">N</button></div>
 <h1 class="lt r1">Where’s the family<br>going?</h1>
-<div class="search">${ic('search')}<span>Charvak, a pool that’s really open…</span>${ic('mic')}</div>
+<div class="search press" data-go="assistant">${ic('search')}<span id="shint">${S.area}, ${AREAS[S.area].hint}</span>${ic('mic')}</div>
 <button class="ask press r1" data-go="assistant" data-next><span class="ai">${ic('spark')}</span><span style="flex:1;position:relative;z-index:1"><b>Ask Damgo</b><span>“3 best family places at Charvak for Dec 28–30, compare them”</span></span>${ic('chev')}</button>
-<div class="chips"><button class="chip on">${ic('pin')}Charvak</button><button class="chip">Chimgan</button><button class="chip">Amirsoy</button><button class="chip">Beldersay</button><button class="chip">Sukok</button></div>
-<div class="sec"><h2>Verified this month</h2><a>See all</a></div>
-<div class="hscroll">${['kol','tog'].map(k=>vcard(V[k])).join('')}</div>
+<div class="chips" id="achips">${chipsHTML()}</div>
+<div class="sec"><h2>Verified this month</h2></div>
+${placesHTML()}
 <div class="sec"><h2>Walk through Uzbekistan</h2></div>
 <div class="hscroll">${DATA.trips.map(t=>`<button class="tcard press" data-trip="${t.slug}"><div class="ti" style="background-image:url('${t.th||t.cover}')"><span class="pill dglass">${ic('cube')}${t.n} spots</span></div><div class="tb"><b>${t.t}</b><span>${t.place} · 360° tour on Panoee</span></div></button>`).join('')}</div>
 <div class="sec"><h2>How Damgo checks</h2></div>
@@ -505,7 +515,15 @@ R.home=()=>`
  <div class="row"><span class="ri" style="background:#1B7A35">${ic('shield')}</span><span class="rt"><b>Only proven stays can review</b><span>Booking + check-in code + location</span></span></div>
  <div class="row"><span class="ri" style="background:#3A4BC9">${ic('lock')}</span><span class="rt"><b>Money held until checkout</b><span>The venue is paid after your stay</span></span></div>
 </div>`;
-function vcard(v){return `<button class="vcard press" data-venue="${v.id}"><div class="vimg" style="background-image:url('${bgOf(v)}')"><span class="pill glass">${ic('cube')}3D · ${v.upd}</span><span class="gbtn hb">${ic('heart')}</span></div><div class="vbody"><div class="vrow"><b>${v.short}</b><span class="ts ${trustCls(v.trust)}">${v.trust.toFixed(1)}</span></div><div class="sub">${v.near} · ★ ${v.ver.toFixed(1)} · ${v.nver} proven stays</div><div class="pr"><b>$${v.price}</b> night · ${v.left}</div></div></button>`}
+const chipsHTML=()=>Object.keys(AREAS).map(a=>`<button class="chip${S.area===a?' on':''}" data-area="${a}">${S.area===a?ic('pin'):''}${a}</button>`).join('');
+function placesHTML(){const a=AREAS[S.area],ks=Object.keys(a.near).sort((x,y)=>a.near[x]-a.near[y]);
+ if(!ks.length)return `<div id="hplaces" class="aempty"><b>No verified places in ${S.area} yet</b><span class="sub">We add a place only after its first 3D tour. Charvak has 2 verified places this month.</span><button class="btn" style="width:auto;height:44px;padding:0 20px;margin-top:8px;font-size:16px" data-area="Charvak">Show Charvak</button></div>`;
+ return `<div id="hplaces" class="hscroll">${ks.map(k=>vcard(V[k],a.near[k])).join('')}</div>`}
+function setArea(a){S.area=a;const p=$('.page:last-child',pagesEl);if(!p||p.dataset.name!=='home')return;
+ const c=$('#achips',p),x=c.scrollLeft;c.innerHTML=chipsHTML();c.scrollLeft=x;
+ const on=$('.chip.on',c);if(on){const cr=c.getBoundingClientRect(),or=on.getBoundingClientRect();if(or.left<cr.left||or.right>cr.right)c.scrollBy({left:or.left-cr.left-16,behavior:'smooth'})}
+ $('#shint',p).textContent=`${a}, ${AREAS[a].hint}`;$('#hplaces',p).outerHTML=placesHTML()}
+function vcard(v,dist){return `<button class="vcard press" data-venue="${v.id}"><div class="vimg" style="background-image:url('${bgOf(v)}')"><span class="pill glass">${ic('cube')}3D · ${v.upd}</span><span class="gbtn hb">${ic('heart')}</span>${dist?`<span class="pill glass dpill">${ic('pin')}${dist} min from ${S.area}</span>`:''}</div><div class="vbody"><div class="vrow"><b>${v.short}</b><span class="ts ${trustCls(v.trust)}">${v.trust.toFixed(1)}</span></div><div class="sub">${v.near} · ★ ${v.ver.toFixed(1)} · ${v.nver} proven stays</div><div class="pr"><b>$${v.price}</b> night · ${v.left}</div></div></button>`}
 R.assistant=()=>`${navbar('Ask Damgo','Compares places by proof, not ads')}
 <div class="chat" id="chat"><div class="bub ai">Salom, Nodira! Tell me who’s going, when, and what matters. I’ll check which places can prove it this month.</div></div>
 <div class="composer" id="comp"><button class="sugg press" data-ask data-next>${ic('spark')}3 best family places at Charvak for Dec 28–30, compare them</button><div class="inbar"><span>Message</span><i>${ic('mic')}</i></div></div>`;
@@ -763,7 +781,7 @@ async function open3D(vid,enterKey){S.seen3d=true;const v=V[vid],tk=v.tour,T=TOU
 function panoee(slug,sid,title){const url=`https://tour.panoee.net/iframe/${slug}${sid?'/'+sid:''}`;const full=`https://tour.panoee.net/${slug}${sid?'/'+sid:''}`;
  const m=modal(`<div class="pframe"><div class="ph"><button class="gbtn dark" data-mclose aria-label="Close">${ic('x')}</button><div><b>${esc(title)}</b><span>Original tour in Panoee’s viewer</span></div></div>${IN_ARTIFACT?`<div class="nofr"><div>This preview can’t embed other sites.<br><a href="${full}" target="_blank" rel="noopener">Open the Panoee tour ↗</a></div></div>`:`<iframe src="${url}" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>`}</div>`);$('#statusbar').classList.add('dark')}
 /* ---------- events ---------- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-back],[data-venue],[data-sheet],[data-close],[data-tab],[data-tabgo],[data-3d],[data-ask],[data-sort],[data-day],[data-dates-ok],[data-hold],[data-gotrip],[data-checkin],[data-reality],[data-rec],[data-mclose],[data-mdone],[data-star],[data-kept],[data-post],[data-sheetgo],[data-restart],[data-fix],[data-photos],[data-trip],[data-pay]');if(!b)return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],[data-back],[data-venue],[data-sheet],[data-close],[data-tab],[data-tabgo],[data-3d],[data-ask],[data-sort],[data-day],[data-dates-ok],[data-hold],[data-gotrip],[data-checkin],[data-reality],[data-rec],[data-mclose],[data-mdone],[data-star],[data-kept],[data-post],[data-sheetgo],[data-restart],[data-fix],[data-photos],[data-trip],[data-pay],[data-area]');if(!b)return;
  const d=b.dataset;
  if(d.go){go(d.go)}else if('back' in d){back()}
  else if(d.venue){S.v=d.venue;go('venue')}
@@ -788,6 +806,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-go],
  else if('restart' in d){restart()}
  else if('fix' in d){S.owner.fixed=true;refresh();toast('Marked fixed','The guest is asked to confirm with a short video','check')}
  else if('photos' in d){S.owner.photos=true;refresh();toast('Live photos sent','Guest and moderator can see them now','cam','#0B7A75')}
+ else if(d.area){setArea(d.area)}
  else if(d.trip){const t=DATA.trips.find(x=>x.slug===d.trip);panoee(t.slug,null,`${t.t} · ${t.place}`)}
  else if(d.pay){$$('.pay .radio').forEach(r=>{r.classList.remove('on');r.innerHTML=''});const r=$('.radio',b);r.classList.add('on');r.innerHTML=ic('check')}
 });

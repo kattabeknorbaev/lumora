@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* =====================================================================
-   KO‘RDIM PROTOTYPE · SETTINGS YOU MAY CHANGE
+   Damgo PROTOTYPE · SETTINGS YOU MAY CHANGE
    ===================================================================== */
 const PANOEE_TOUR_URL   = "https://tour.panoee.net/6986d71e30d6e42ec1675e7b";  // <- 360 tour shown for venue 1 (the demo venue). Empty "" = built-in panorama.
 const PANOEE_TOUR_URL_2 = "https://tour.panoee.net/69ae65925af18eefdbcf417e";  // 360 tour for venue 2
@@ -16,9 +16,9 @@ const USD_TO_SOM = 12500;      // fixed demo rate: 1 USD = 12,500 so‘m
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ko‘rdim">
-<title>Ko‘rdim prototype</title>
-<meta name="claude:search" content="Ko‘rdim is a clickable phone prototype of a travel app for choosing recreation places by proof instead of adverts. A person asks an assistant for places, compares trust scores, looks around a 360 tour, picks dates, books with the money held, checks in with a one-time code, records a reality-check video and leaves a verified review. It looks like a white mobile app with a blue accent, shown inside a phone frame on wide screens. Also a booking app mock-up or mini app demo with sample venues.">
+<meta name="apple-mobile-web-app-title" content="Damgo">
+<title>Damgo prototype</title>
+<meta name="claude:search" content="Damgo is a clickable phone prototype of a travel app for choosing recreation places by proof instead of adverts. A person asks an assistant for places, compares trust scores, looks around a 360 tour, picks dates, books with the money held, checks in with a one-time code, records a reality-check video and leaves a verified review. It looks like a white mobile app with a blue accent, shown inside a phone frame on wide screens. Also a booking app mock-up or mini app demo with sample venues.">
 <style>
 :root{
   /* layout: one phone column. Fixed top bar, scrolling body, then a sticky action bar or the tab bar.
@@ -804,7 +804,7 @@ function makeBooking(){const v=V(),n=nights()||2;if(!S.dates.in||!S.dates.out)S.
   S.review={stars:v.check.match>80?5:3,kept:v.promises.map(p=>!!p[1]),text:v.check.match>80?'Room exactly like the 3D tour. Pool was warm, the kids did not want to leave.':'Room is fine, but the pool was closed. Not like the ads.'}}
 
 /* ---------- shared pieces ---------- */
-function topbar(title,o={}){return `<header class="topbar">${o.logo?`<div class="logo">${LOGO}<span>Ko‘rdim</span></div>`:(o.back===false?'<span style="width:10px"></span>':`<button class="iconbtn" data-act="back" aria-label="Back">${ic('back')}</button>`)+`<h2>${title||''}</h2>`}<button class="restart" data-act="restart">${ic('refresh','s14')}Restart demo</button></header>`}
+function topbar(title,o={}){return `<header class="topbar">${o.logo?`<div class="logo">${LOGO}<span>Damgo</span></div>`:(o.back===false?'<span style="width:10px"></span>':`<button class="iconbtn" data-act="back" aria-label="Back">${ic('back')}</button>`)+`<h2>${title||''}</h2>`}<button class="restart" data-act="restart">${ic('refresh','s14')}Restart demo</button></header>`}
 function trustBadge(v,c=''){const t=tr(v);return `<span class="trust ${c} ${lvl(t)}" aria-label="Trust score ${t.toFixed(1)} of 10"><b>${t.toFixed(1)}</b>${c==='sm'?'':'<span>Trust</span>'}</span>`}
 function vmini(v,extra){return `<div class="vmini"><div class="thumb">${pic(v)}</div><div><b class="vname">${v.name}</b><span class="sample">Sample venue · ${v.place}</span>${extra||''}</div></div>`}
 function promisesList(v){return `<ul class="promises">${v.promises.map(p=>`<li class="prm ${p[1]?'':'no'}"><span class="pi">${ic(p[1]?'check':'x','s14')}</span><div><b>${p[0]}</b><small>${p[2]}</small></div></li>`).join('')}</ul>`}
@@ -904,7 +904,7 @@ book(p){const v=V(p.id),n=nights()||2,total=n*v.price;
     <div class="kv"><span>Dates</span><span>${fmtL(S.dates.in)} to ${fmtL(S.dates.out)}</span></div>
     <div class="kv"><span>Guests</span><span>2 adults, 2 kids</span></div>
     <div class="kv"><span>${n} night${n>1?'s':''} × ${usd(v.price)}</span><span>${usd(total)}</span></div>
-    <div class="kv"><span>Ko‘rdim fee for you</span><span class="green">$0</span></div><div class="hr"></div>
+    <div class="kv"><span>Damgo fee for you</span><span class="green">$0</span></div><div class="hr"></div>
     <div class="total"><div><b style="font:700 16px var(--display)">Total</b><br><small>${som(total)} at the demo rate</small></div><span class="big">${usd(total)}</span></div></div>
   <div class="guarantee"><span class="gi">${ic('bank')}</span><div><b>Your money is held by our bank partner until you check out.</b> If the place doesn’t match its promises, you get money back.</div></div>
   <div class="card"><h3>Pay with</h3><div class="pays" role="radiogroup" aria-label="Payment method">${['Click','Payme','Uzum'].map(x=>`<button class="payopt ${S.pay===x?'on':''}" role="radio" aria-checked="${S.pay===x}" data-act="pay:${x}">${S.pay===x?ic('check','s16'):''}${x}</button>`).join('')}</div><p class="fine" style="text-align:left">Demo only. No real payment is made. ${RATE_NOTE}.</p></div>`,
@@ -961,10 +961,10 @@ payout(){if(!S.booking)makeBooking();const b=S.booking,v=BV(),k=b.total/100;
   return {bar:topbar('Payout'),body:`
   <div class="flowtop"><small>Every booking of</small><b>$100</b><small>is held by the bank partner until checkout</small></div><div class="stem"></div>
   <div class="split"><div class="sp own"><b>$93</b><span>to the venue owner</span><small>Released after the guest checks out.</small></div>
-    <div class="sp us"><b>$7</b><span>to Ko‘rdim</span><div class="sub"><span>Ko‘rdim keeps</span><b>$5</b></div><div class="sub g"><span>Back to the guest</span><b>$2</b></div></div></div>
-  <div class="bar3" role="img" aria-label="93 percent owner, 5 percent Ko‘rdim, 2 percent guest credits"><i style="flex:93;background:var(--ink)"></i><i style="flex:5;background:#9AA0A8"></i><i style="flex:2;background:var(--green-b)"></i></div>
-  <div class="legend" style="justify-content:space-between"><span><i style="background:var(--ink)"></i>Owner 93%</span><span><i style="background:#9AA0A8"></i>Ko‘rdim 5%</span><span><i style="background:var(--green-b)"></i>Guest credits 2%</span></div>
-  <p class="motto">Families use Ko‘rdim free. Venues pay only for completed stays.</p>
+    <div class="sp us"><b>$7</b><span>to Damgo</span><div class="sub"><span>Damgo keeps</span><b>$5</b></div><div class="sub g"><span>Back to the guest</span><b>$2</b></div></div></div>
+  <div class="bar3" role="img" aria-label="93 percent owner, 5 percent Damgo, 2 percent guest credits"><i style="flex:93;background:var(--ink)"></i><i style="flex:5;background:#9AA0A8"></i><i style="flex:2;background:var(--green-b)"></i></div>
+  <div class="legend" style="justify-content:space-between"><span><i style="background:var(--ink)"></i>Owner 93%</span><span><i style="background:#9AA0A8"></i>Damgo 5%</span><span><i style="background:var(--green-b)"></i>Guest credits 2%</span></div>
+  <p class="motto">Families use Damgo free. Venues pay only for completed stays.</p>
   <div class="card"><h3>Your stay at ${v.short}</h3><div class="kv"><span>Held at booking</span><span>${usd(b.total)}</span></div><div class="kv"><span>Paid to the owner after checkout</span><span>${usd(b.total*0.93)}</span></div><div class="kv"><span>Commission, paid by the venue</span><span>${usd(b.total*0.07)}</span></div><div class="kv"><span>Your credits, 1% + 1%</span><span class="green">${usd2(2*k)}</span></div></div>
   <button class="btn sm ghost" data-act="go:owner">${ic('bld','s18')}See the venue owner view</button>`,
   cta:`<button class="btn" data-act="restart" data-primary>${ic('refresh')}Restart demo</button>`}},
@@ -977,14 +977,14 @@ trips(){const b=S.booking;if(!b)return {tabs:1,bar:topbar('Trips',{back:false}),
   <div class="note">${ic('wallet','s16')}<span>Credits earned on this trip: ${usd2(credits())}</span></div>`}},
 profile(){return {tabs:1,bar:topbar('Profile',{back:false}),body:`
   <div class="prof"><div class="ava">N</div><div><h3>Nodira</h3><span class="badge" style="margin-top:4px">${ic('id','s14')}ID-verified · demo account</span></div></div>
-  <div class="wallet"><div><small>Ko‘rdim credits</small><b>${usd2(credits())}</b></div>${ic('wallet')}</div>
+  <div class="wallet"><div><small>Damgo credits</small><b>${usd2(credits())}</b></div>${ic('wallet')}</div>
   <div class="rows">
     <button class="rowbtn" data-act="go:owner"><span class="ri">${ic('bld')}</span><span>Venue owner view<br><small>What a resort sees</small></span>${ic('chev','s18')}</button>
     <button class="rowbtn" data-act="sheet:how"><span class="ri">${ic('shield')}</span><span>How trust works<br><small>Proven stays, live video, promises</small></span>${ic('chev','s18')}</button>
     ${document.fullscreenEnabled?`<button class="rowbtn" data-act="fs"><span class="ri">${ic('expand')}</span><span>Full screen<br><small>Hide the browser bars for the demo</small></span>${ic('chev','s18')}</button>`:''}
     <button class="rowbtn" data-act="restart"><span class="ri">${ic('refresh')}</span><span>Restart demo</span>${ic('chev','s18')}</button>
   </div>
-  <p class="fine">Ko‘rdim prototype. Sample venues, mock data, no real payments.<br>${RATE_NOTE}.</p>`}},
+  <p class="fine">Damgo prototype. Sample venues, mock data, no real payments.<br>${RATE_NOTE}.</p>`}},
 owner(){const v=VENUES.zum,o=S.owner;
   return {bar:topbar('Venue owner view'),body:`
   <div class="card" style="flex-direction:row;align-items:center;gap:14px">${trustBadge(v,'big')}<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b class="vname">${v.name}</b><span class="sample">Sample venue · owner account</span><span class="muted" style="font-size:13px">Trust score fell from 6.3 in October.</span></div></div>
@@ -1012,7 +1012,7 @@ vr(){return `<div class="shh"><span class="eic" style="width:56px;height:56px;bo
   <p style="font-size:15px">On a VR headset this button opens the same tour in VR mode, so you stand inside the room. On a phone the 360 view stays the default, and nothing extra is needed.</p>
   <div class="note">${ic('info','s16')}<span>The tour and the guest checks are the same in both modes.</span></div>
   <button class="btn sm" data-act="close" data-primary>Keep the phone view</button>`},
-how(){return `<h3>How trust works in Ko‘rdim</h3>
+how(){return `<h3>How trust works in Damgo</h3>
   <ul class="promises"><li class="prm"><span class="pi">${ic('ticket','s14')}</span><div><b>One review per booking</b><small>A proven stay needs the booking, the location and the one-time code.</small></div></li>
   <li class="prm"><span class="pi">${ic('id','s14')}</span><div><b>80% ID-verified, 20% phone number</b><small>Reviews without a proven stay are shown apart and never counted.</small></div></li>
   <li class="prm"><span class="pi">${ic('video','s14')}</span><div><b>Live video against the 3D tour</b><small>Live camera only, inside the venue area, on a checked device. AI compares it with the monthly tour.</small></div></li>
@@ -1176,7 +1176,7 @@ function fit(){const p=$('#phone');if(innerWidth<=560){p.style.zoom='';ZOOM=1;re
 addEventListener('resize',fit);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SC[h]&&h!==cur().n)jump(h)});
 addEventListener('DOMContentLoaded',function init(){
-  $('#rail-logo').innerHTML=LOGO+'<span>Ko‘rdim</span>';
+  $('#rail-logo').innerHTML=LOGO+'<span>Damgo</span>';
   $('#rail-steps').innerHTML=FLOW.map((f,i)=>`<li><button data-act="jump:${f[1]}"><i>${i+1}</i>${f[0]}</button></li>`).join('');
   $('#tabbar').innerHTML=TABS.map(t=>`<button class="tab" data-tab="${t[0]}" data-act="tab:${t[0]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('');
   fit();const h=location.hash.slice(1);
